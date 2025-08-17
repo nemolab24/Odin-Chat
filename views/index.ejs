@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Message Board</title>
+  </head>
+  <body>
+    <div>
+      <h1>Message Board</h1>
+
+      <% messages.forEach((message, i) => { %>
+      <div>
+        <p><strong><%= message.user %></strong> <%= message.text %></p>
+
+        <!-- If your messages have message.id -->
+        <form action="/messages/<%= message.messageId %>" method="GET">
+          <button type="submit">Details</button>
+        </form>
+
+        <!-- If they DON'T have ids yet, use index i
+          <form action="/messages/<%= i %>" method="GET">
+            <button type="submit">Details</button>
+          </form>
+          -->
+      </div>
+      <% }) %>
+    </div>
+
+    <!-- or a button that navigates -->
+    <button type="button" onclick="location.href='/new'">New Message</button>
+    <form method="post" action="/messages/delete-all">
+      <button type="submit">Delete List</button>
+    </form>
+  </body>
+</html>
